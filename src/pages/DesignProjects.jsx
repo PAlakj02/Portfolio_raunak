@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { WORKS } from "../works.js";
 import { averageColor, rgb, invert, isLight } from "../color.js";
 import BentoModal from "../components/BentoModal.jsx";
+import Logos from "../components/Logos.jsx";
 
 const AUTO_MS = 3000; // moves to the next design every 3 seconds
 const N = WORKS.length;
@@ -128,6 +129,7 @@ export default function DesignProjects() {
   };
 
   return (
+    <>
     <section className="reel">
       <header className="reel-head">
         <span className="eyebrow">Design Projects</span>
@@ -208,5 +210,7 @@ export default function DesignProjects() {
         />
       )}
     </section>
+    <Logos />
+    </>
   );
 }

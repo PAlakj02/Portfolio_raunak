@@ -340,6 +340,14 @@ body.on-reel .burger span { background: var(--reel-fg); }
 /* about */
 .lead + .lead { margin-top: 14px; }
 .lead.strong { font-weight: 700; color: var(--green); }
+.about-hello .hello-grid { align-items: start; }
+.about-hello .contact-card { position: sticky; top: 96px; }
+.about-quote { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 500; font-size: clamp(1.8rem, 4vw, 3.2rem); line-height: 1.15; color: var(--green); margin: 0 0 28px; }
+.about-h3 { font-size: clamp(1.4rem, 2.6vw, 2rem); font-weight: 800; color: var(--green); margin: 30px 0 12px; }
+.about-news { margin-top: 30px; padding: 16px 20px; border-left: 4px solid var(--green); background: color-mix(in srgb, var(--green) 8%, transparent); }
+.about-news b { color: var(--green); margin-right: 6px; }
+.about-more { margin-top: 28px; }
+.about-more a { color: var(--green); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .logos-band { padding: clamp(44px, 6vw, 70px) 0; overflow: hidden; }
 .marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .marquee-track { display: flex; gap: 18px; width: max-content; animation: marquee 32s linear infinite; }
@@ -347,7 +355,7 @@ body.on-reel .burger span { background: var(--reel-fg); }
 @keyframes marquee { to { transform: translateX(calc(-50% - 9px)); } }
 .logo-tile { flex: 0 0 auto; width: clamp(200px, 22vw, 280px); height: 120px; background: #fff; display: grid; place-items: center; padding: 18px 26px; }
 .logo-tile img { max-width: 100%; max-height: 80px; object-fit: contain; }
-.logos-caption { text-align: center; margin-top: 30px; font-size: clamp(1.2rem, 2.6vw, 1.9rem); font-weight: 800; letter-spacing: 0.04em; }
+.logos-caption { text-align: center; margin: 0 16px 30px; font-size: clamp(1.2rem, 2.6vw, 1.9rem); font-weight: 800; letter-spacing: 0.04em; }
 
 /* hci */
 .hci-intro { padding-bottom: clamp(40px, 6vw, 80px); }
@@ -423,3 +431,17 @@ a.contact-mail:hover { text-decoration: underline; }
   .contact-close { color: var(--cream); }
   .contact-side { gap: 10px; }
 }
+
+@media (max-width: 960px) { .about-hello .contact-card { position: relative; top: auto; } }
+
+/* KIIT JEE video */
+.video-slot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border: 0; cursor: pointer; color: var(--cream); background: radial-gradient(circle at 50% 40%, #3a4a2c, #12160d) !important; font: inherit; text-align: center; padding: 16px; }
+.play-btn { width: 76px; height: 76px; border-radius: 50%; background: var(--cream); color: var(--green); display: grid; place-items: center; font-size: 1.6rem; padding-left: 5px; transition: transform 0.3s; }
+.video-slot:hover .play-btn { transform: scale(1.1); }
+.video-slot-label { font-weight: 800; font-size: clamp(1rem, 1.6vw, 1.2rem); }
+.video-slot-sub { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.7; }
+.video-overlay { position: fixed; inset: 0; z-index: 1000; background: rgba(10, 12, 8, 0.82); display: grid; place-items: center; padding: 16px; animation: fadeUp 0.3s ease both; }
+.video-box { position: relative; width: min(420px, 100%); height: min(760px, calc(100svh - 90px)); margin-top: 40px; background: #fff; display: flex; flex-direction: column; }
+.video-box iframe { flex: 1; width: 100%; border: 0; }
+.video-box .contact-close { top: -46px; right: -6px; color: var(--cream); }
+.video-ext { display: block; text-align: center; padding: 10px; font-size: 0.8rem; font-weight: 700; color: var(--green); background: var(--cream); }
