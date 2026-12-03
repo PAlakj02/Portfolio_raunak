@@ -324,7 +324,9 @@ body.on-reel .burger span { background: var(--reel-fg); }
 .lead.strong { font-weight: 700; color: var(--green); }
 .about-hello .hello-grid { align-items: start; }
 .about-photo { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 12px; font-size: 0.85rem; font-weight: 600; }
-.about-photo img { width: 100%; height: auto; }
+/* Photo shown at its exact size (506 x 423), only shrinking if the screen is narrower. */
+.about-photo img { width: 506px; max-width: 100%; height: auto; }
+@media (min-width: 961px) { .about-hello .hello-grid { grid-template-columns: minmax(0, 1fr) auto; } }
 .about-photo a { text-decoration: underline; text-underline-offset: 3px; word-break: break-all; }
 .about-title { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.01em; }
 .about-from { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin: 10px 0 28px; }
@@ -378,7 +380,7 @@ body.on-reel .burger span { background: var(--reel-fg); }
 /* ---------- contact box ---------- */
 .nav-btn { background: none; border: 0; }
 
-@media (max-width: 960px) { .about-photo { position: relative; top: auto; max-width: 320px; } }
+@media (max-width: 960px) { .about-photo { position: relative; top: auto; } }
 
 /* KIIT JEE video: Instagram's portrait player, played in place.
    Its height is the 3:4 video plus Instagram's header and footer (about 240px). */

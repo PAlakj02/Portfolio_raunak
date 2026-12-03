@@ -45,7 +45,7 @@ export default function About() {
           </p>
         </div>
         <aside className="about-photo">
-          <img src="/img/portrait.jpg" alt="Portrait of Raunak Garhyan" />
+          <img src="/img/raunak-portrait.png" alt="Portrait of Raunak Garhyan" width="506" height="423" />
           <a href={`mailto:${EMAIL}`} target="_blank" rel="noopener noreferrer">{EMAIL}</a>
         </aside>
       </div>
