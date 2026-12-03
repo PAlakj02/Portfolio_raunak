@@ -1,16 +1,20 @@
 import { EMAIL, CV_URL, INSTAGRAM_URL } from "../pages.js";
+import Logos from "../components/Logos.jsx";
 
 export default function About() {
   return (
+    <>
     <section className="section about-hello">
       <div className="container hello-grid">
         <div>
+          <h1 className="about-title">Hello, I'm Raunak</h1>
+          <p className="about-from">I'm from Palo Alto, CA</p>
           <blockquote className="about-quote">
             Design is more than solving problems. It is about opening doors, creating possibilities, and building a
             world where everyone has the opportunity to participate, create, and thrive!!!
           </blockquote>
           <p className="lead">
-            I'm Raunak Garhyan, a student at Gunn High School in Palo Alto, CA, and founder of{" "}
+            I'm Raunak Garhyan, a student at Gunn High School and founder of{" "}
             <b>The Design Collective</b>, an initiative focused on making design accessible to everyone, regardless
             of their abilities, backgrounds, or circumstances. I believe every student deserves the opportunity to
             explore, experience, and express themselves through art.
@@ -46,5 +50,7 @@ export default function About() {
         </aside>
       </div>
     </section>
+    <Logos />
+    </>
   );
 }

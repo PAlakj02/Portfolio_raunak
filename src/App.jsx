@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar.jsx";
-import PageCarousel from "./components/PageCarousel.jsx";
 import Footer from "./components/Footer.jsx";
 import DesignProjects from "./pages/DesignProjects.jsx";
 import About from "./pages/About.jsx";
@@ -29,7 +28,6 @@ export default function App() {
           <Route path="*" element={<DesignProjects />} />
         </Routes>
       </main>
-      {pathname !== "/about" && <PageCarousel />}
       <Footer />
     </>
   );
