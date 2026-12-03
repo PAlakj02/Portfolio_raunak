@@ -18,7 +18,7 @@ const offsetOf = (i, active) => {
 
 export default function DesignProjects() {
   const [active, setActive] = useState(0);
-  const [colors, setColors] = useState({});
+  const [colors, setColors] = useState(() => Object.fromEntries(WORKS.map((w) => [w.id, w.color])));
   const [open, setOpen] = useState(null);
   const touch = useRef(null);
 
@@ -67,9 +67,11 @@ export default function DesignProjects() {
     cursorRef.current?.classList.remove("show");
   };
 
-  // Sample the average color of every work once.
+  // Colors come built in (works.js); only sample an image if one is ever added without a color.
   useEffect(() => {
-    WORKS.forEach((w) => averageColor(w.src).then((c) => setColors((m) => ({ ...m, [w.id]: c }))));
+    WORKS.filter((w) => !w.color).forEach((w) =>
+      averageColor(w.src).then((c) => setColors((m) => ({ ...m, [w.id]: c })))
+    );
   }, []);
 
   // Page background follows the center image (Design page only).
