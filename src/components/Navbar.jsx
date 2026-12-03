@@ -14,7 +14,7 @@ export default function Navbar() {
       <div className="nav-inner">
         <Link to="/" className="brand">
           <span className="brand-name">Raunak Garhyan</span>
-          <span className="brand-tag">-- available for freelance work</span>
+          <span className="brand-tag">-- available</span>
         </Link>
         <button
           className={`burger ${open ? "is-open" : ""}`}
