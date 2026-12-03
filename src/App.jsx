@@ -14,6 +14,10 @@ export default function App() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+  // Only the Design page gets the color-changing background; the rest stays black and white.
+  useEffect(() => {
+    document.body.classList.toggle("on-reel", pathname === "/");
+  }, [pathname]);
   return (
     <>
       <Navbar />

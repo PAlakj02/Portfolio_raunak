@@ -1,9 +1,10 @@
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
+import HiResImg from "./HiResImg.jsx";
 
 // Full screen grid of every image in a multi-page project, with a Go Back button.
 // Images keep their original shape and full resolution: nothing is cropped.
-export default function BentoModal({ work, onClose }) {
+export default function BentoModal({ work, bg, onClose }) {
   const backRef = useRef(null);
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && onClose();
@@ -18,7 +19,7 @@ export default function BentoModal({ work, onClose }) {
 
   // Rendered into <body> so no animated parent can trap it under the navbar.
   return createPortal(
-    <div className="bento-modal" role="dialog" aria-modal="true" aria-label={work.title}>
+    <div className="bento-modal" role="dialog" aria-modal="true" aria-label={work.title} style={{ "--modal-bg": bg }}>
       <div className="bento-head">
         <button ref={backRef} className="go-back" onClick={onClose}>
           <span aria-hidden="true">←</span> Go Back
@@ -35,8 +36,8 @@ export default function BentoModal({ work, onClose }) {
             {it.video ? (
               <video src={it.video} poster={it.poster} autoPlay muted loop playsInline controls />
             ) : (
-              <a href={it.src} target="_blank" rel="noopener noreferrer" aria-label="Open full size image">
-                <img src={it.src} alt={`${work.title} ${i + 1}`} loading={i === 0 ? "eager" : "lazy"} decoding="async" />
+              <a href={it.full} target="_blank" rel="noopener noreferrer" aria-label="Open full size image">
+                <HiResImg src={it.src} full={it.full} alt={`${work.title} ${i + 1}`} />
               </a>
             )}
           </figure>

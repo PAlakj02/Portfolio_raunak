@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { WORKS } from "../works.js";
 import { averageColor, rgb, invert, isLight } from "../color.js";
 import BentoModal from "../components/BentoModal.jsx";
+import HiResImg from "../components/HiResImg.jsx";
 import Logos from "../components/Logos.jsx";
 
 const AUTO_MS = 3000; // moves to the next design every 3 seconds
@@ -71,7 +72,27 @@ export default function DesignProjects() {
     WORKS.forEach((w) => averageColor(w.src).then((c) => setColors((m) => ({ ...m, [w.id]: c }))));
   }, []);
 
+  // Page background follows the center image (Design page only).
   const current = WORKS[active];
+  const bgColor = colors[current.id] || [0, 0, 0];
+  useEffect(() => {
+    const root = document.documentElement;
+    root.style.setProperty("--reel-bg", rgb(bgColor));
+    root.style.setProperty("--reel-fg", isLight(bgColor) ? "#111" : "#fff");
+  }, [bgColor]);
+  useEffect(() => () => {
+    document.documentElement.style.removeProperty("--reel-bg");
+    document.documentElement.style.removeProperty("--reel-fg");
+  }, []);
+
+  // Phones only keep the center image at original resolution; larger screens also load the next
+  // and previous ones ahead of time so they are already sharp when they slide in.
+  const [small, setSmall] = useState(() => typeof window !== "undefined" && window.innerWidth < 760);
+  useEffect(() => {
+    const onResize = () => setSmall(window.innerWidth < 760);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
 
   // Deep link: /#glubi opens that project.
   useEffect(() => {
@@ -168,7 +189,8 @@ export default function DesignProjects() {
               onMouseLeave={hideCursor}
             >
               <div className="reel-frame">
-                <img src={w.src} alt={w.title || `Design project, slide ${w.slide}`} draggable="false" />
+                <HiResImg src={w.src} full={w.full} hi={small ? d === 0 || d === 1 : Math.abs(d) <= 1}
+                  alt={w.title || `Design project, slide ${w.slide}`} draggable="false" />
                 {d === 0 && w.set && <span className="explore-badge">Tap to explore</span>}
               </div>
             </figure>
@@ -200,7 +222,13 @@ export default function DesignProjects() {
         <span>Explore</span>
       </div>
 
-      {open && <BentoModal work={open} onClose={() => setOpen(null)} />}
+      {open && (
+        <BentoModal
+          work={open}
+          bg={rgb((colors[open.id] || [20, 20, 20]).map((v) => Math.round(v * 0.35)))}
+          onClose={() => setOpen(null)}
+        />
+      )}
     </section>
     <Logos />
     </>
