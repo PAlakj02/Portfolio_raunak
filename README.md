@@ -12,7 +12,7 @@ npm run build    # outputs to dist/
 ## Structure
 - `src/pages/DesignProjects.jsx`: home page reel (auto carousel, explore cursor, bento modal)
 - `src/pages/About.jsx`: about page
-- `src/components/Logos.jsx`: exhibited and awarded logos (bottom of Design Projects and About)
+- `src/components/Logos.jsx`: exhibited and awarded logos (bottom of About)
 - `src/pages/Hci.jsx`: HCI / Other Projects
 - `src/works.js`: design project titles, descriptions and images
 - `src/pages.js`: nav, email and CV link

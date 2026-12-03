@@ -3,7 +3,6 @@ import { WORKS } from "../works.js";
 import { averageColor, rgb, invert, isLight } from "../color.js";
 import BentoModal from "../components/BentoModal.jsx";
 import HiResImg from "../components/HiResImg.jsx";
-import Logos from "../components/Logos.jsx";
 
 const AUTO_MS = 3000; // moves to the next design every 3 seconds
 const N = WORKS.length;
@@ -232,7 +231,6 @@ export default function DesignProjects() {
         />
       )}
     </section>
-    <Logos />
     </>
   );
 }
