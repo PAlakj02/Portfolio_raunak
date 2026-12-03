@@ -57,7 +57,7 @@ export default function DesignProjects() {
     const fill = invert(c);
     const el = cursorRef.current;
     el.style.setProperty("--cur-bg", rgb(fill));
-    el.style.setProperty("--cur-fg", isLight(fill) ? "#14180f" : "#fbf8ee");
+    el.style.setProperty("--cur-fg", isLight(fill) ? "#000" : "#fff");
     el.classList.add("show");
   };
 
@@ -71,18 +71,7 @@ export default function DesignProjects() {
     WORKS.forEach((w) => averageColor(w.src).then((c) => setColors((m) => ({ ...m, [w.id]: c }))));
   }, []);
 
-  // Page background follows the center image.
   const current = WORKS[active];
-  const bgColor = colors[current.id] || [62, 74, 46];
-  useEffect(() => {
-    const root = document.documentElement;
-    root.style.setProperty("--reel-bg", rgb(bgColor));
-    root.style.setProperty("--reel-fg", isLight(bgColor) ? "#1f2618" : "#fbf8ee");
-  }, [bgColor]);
-  useEffect(() => () => {
-    document.documentElement.style.removeProperty("--reel-bg");
-    document.documentElement.style.removeProperty("--reel-fg");
-  }, []);
 
   // Deep link: /#glubi opens that project.
   useEffect(() => {
@@ -101,7 +90,7 @@ export default function DesignProjects() {
   const go = useCallback((i) => setActive(((i % N) + N) % N), []);
 
   // Auto scroll. Never pauses on hover; only stops while a project's grid is open.
-  // Any arrow click changes `active`, which restarts the 3 second timer from there.
+  // Any side click changes `active`, which restarts the 3 second timer from there.
   useEffect(() => {
     if (open) return;
     const t = setTimeout(() => go(active + 1), AUTO_MS);
@@ -119,13 +108,22 @@ export default function DesignProjects() {
     return () => window.removeEventListener("keydown", onKey);
   }, [active, open, go]);
 
-  // Multi-page projects open their bento grid; single works just slide to the center.
-  const openWork = (w, i) => {
-    if (w.set) {
+  // No arrow buttons: clicking the left side goes back one design, the right side goes forward.
+  // Clicking the center image of a multi-page project opens its grid instead.
+  const onStageClick = (e) => {
+    const card = e.target.closest(".reel-card");
+    if (card && card.classList.contains("center") && card.classList.contains("multi")) {
       hideCursor();
-      go(i);
-      setOpen(w);
-    } else if (i !== active) go(i);
+      setOpen(current);
+      return;
+    }
+    const r = e.currentTarget.getBoundingClientRect();
+    go(active + (e.clientX < r.left + r.width / 2 ? -1 : 1));
+  };
+  const [side, setSide] = useState(null);
+  const onStageMove = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    setSide(e.clientX < r.left + r.width / 2 ? "left" : "right");
   };
 
   return (
@@ -139,7 +137,10 @@ export default function DesignProjects() {
       </header>
 
       <div
-        className="reel-stage"
+        className={`reel-stage side-${side || "none"}`}
+        onClick={onStageClick}
+        onMouseMove={onStageMove}
+        onMouseLeave={() => setSide(null)}
         onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
         onTouchEnd={(e) => {
           if (touch.current == null) return;
@@ -162,13 +163,12 @@ export default function DesignProjects() {
                 pointerEvents: hidden ? "none" : "auto",
               }}
               aria-hidden={d !== 0}
-              onClick={() => openWork(w, i)}
-              onMouseEnter={(e) => showCursor(e, w)}
-              onMouseMove={(e) => showCursor(e, w)}
+              onMouseEnter={(e) => (d === 0 ? showCursor(e, w) : hideCursor())}
+              onMouseMove={(e) => (d === 0 ? showCursor(e, w) : hideCursor())}
               onMouseLeave={hideCursor}
             >
-              <div className="reel-frame" style={{ background: colors[w.id] ? rgb(colors[w.id]) : undefined }}>
-                <img src={w.src} alt={w.title} className={w.contain ? "contain" : ""} draggable="false" />
+              <div className="reel-frame">
+                <img src={w.src} alt={w.title || `Design project, slide ${w.slide}`} draggable="false" />
                 {d === 0 && w.set && <span className="explore-badge">Tap to explore</span>}
               </div>
             </figure>
@@ -177,22 +177,20 @@ export default function DesignProjects() {
       </div>
 
       <div className="reel-info">
-        <button className="arrow reel-arrow" onClick={() => go(active - 1)} aria-label="Previous work">←</button>
         <div className="reel-caption" aria-live="polite">
-          <span className="reel-kind">{current.kind}</span>
-          <h1 className="reel-title">{current.title}</h1>
+          {current.kind && <span className="reel-kind">{current.kind}</span>}
+          {current.title && <h1 className="reel-title">{current.title}</h1>}
           {current.set && (
             <button className="reel-open" onClick={() => setOpen(current)}>
-              Explore <span className="hide-sm">the full </span>project →
+              Explore <span className="hide-sm">the full </span>project
             </button>
           )}
         </div>
-        <button className="arrow reel-arrow" onClick={() => go(active + 1)} aria-label="Next work">→</button>
       </div>
 
       <div className="reel-progress">
         {WORKS.map((w, i) => (
-          <button key={w.id} className={i === active ? "on" : ""} onClick={() => go(i)} aria-label={`Show ${w.title}`}>
+          <button key={w.id} className={i === active ? "on" : ""} onClick={() => go(i)} aria-label={`Show ${w.title || `slide ${w.slide}`}`}>
             {i === active && !open && <span key={active} style={{ animationDuration: `${AUTO_MS}ms` }} />}
           </button>
         ))}
@@ -202,13 +200,7 @@ export default function DesignProjects() {
         <span>Explore</span>
       </div>
 
-      {open && (
-        <BentoModal
-          work={open}
-          bg={rgb((colors[open.id] || [30, 30, 30]).map((v) => Math.round(v * 0.35)))}
-          onClose={() => setOpen(null)}
-        />
-      )}
+      {open && <BentoModal work={open} onClose={() => setOpen(null)} />}
     </section>
     <Logos />
     </>

@@ -1,5 +1,4 @@
 import { EMAIL, CV_URL, INSTAGRAM_URL } from "../pages.js";
-import { openContact } from "../contact.js";
 
 export default function About() {
   return (
@@ -11,9 +10,10 @@ export default function About() {
             world where everyone has the opportunity to participate, create, and thrive!!!
           </blockquote>
           <p className="lead">
-            I'm Raunak Garhyan, founder of <b>The Design Collective</b>, an initiative focused on making design
-            accessible to everyone, regardless of their abilities, backgrounds, or circumstances. I believe every
-            student deserves the opportunity to explore, experience, and express themselves through art.
+            I'm Raunak Garhyan, a student at Gunn High School in Palo Alto, CA, and founder of{" "}
+            <b>The Design Collective</b>, an initiative focused on making design accessible to everyone, regardless
+            of their abilities, backgrounds, or circumstances. I believe every student deserves the opportunity to
+            explore, experience, and express themselves through art.
           </p>
 
           <h2 className="about-h3">Have a project?</h2>
@@ -26,7 +26,7 @@ export default function About() {
             creative vision and human-centered design to turn ideas into compelling visual experiences.
           </p>
           <div className="btn-row">
-            <button type="button" className="btn" onClick={openContact}>Get in touch!! →</button>
+            <a className="btn" href={`mailto:${EMAIL}`} target="_blank" rel="noopener noreferrer">Get in touch!!</a>
           </div>
 
           <p className="lead about-news">
@@ -40,16 +40,9 @@ export default function About() {
             <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">Instagram</a>.
           </p>
         </div>
-        <aside className="contact-card">
-          <span className="cc-tag">Palo Alto, CA</span>
-          <div className="img-slot" style={{ aspectRatio: "1 / 1" }}>
-            <img src="/img/portrait.jpg" alt="Portrait of Raunak Garhyan" />
-          </div>
-          <div className="cc-body">
-            <h3>CONTACT :</h3>
-            <p>Gunn High School</p>
-            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-          </div>
+        <aside className="about-photo">
+          <img src="/img/portrait.jpg" alt="Portrait of Raunak Garhyan" />
+          <a href={`mailto:${EMAIL}`} target="_blank" rel="noopener noreferrer">{EMAIL}</a>
         </aside>
       </div>
     </section>

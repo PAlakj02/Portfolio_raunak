@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect, Children } from "react";
 
-// Generic slide carousel with arrows, dots, swipe and keyboard support.
+// Generic slide carousel with dots, swipe and keyboard support.
+// No arrow buttons: clicking the left or right edge of the slide moves back or forward.
 // perView: how many slides are visible at once on wide screens.
 export default function Carousel({ children, perView = 1, label = "carousel", dark = false, autoplay = 0 }) {
   const slides = Children.toArray(children);
@@ -58,16 +59,20 @@ export default function Carousel({ children, perView = 1, label = "carousel", da
             </div>
           ))}
         </div>
+        {max > 0 && (
+          <>
+            <button type="button" className="carousel-side prev" onClick={() => go(index - 1)} aria-label="Previous slide" />
+            <button type="button" className="carousel-side next" onClick={() => go(index + 1)} aria-label="Next slide" />
+          </>
+        )}
       </div>
       {max > 0 && (
         <div className="carousel-controls">
-          <button className="arrow" onClick={() => go(index - 1)} aria-label="Previous slide">←</button>
           <div className="dots">
             {Array.from({ length: max + 1 }).map((_, i) => (
               <button key={i} className={i === index ? "on" : ""} onClick={() => setIndex(i)} aria-label={`Go to slide ${i + 1}`} />
             ))}
           </div>
-          <button className="arrow" onClick={() => go(index + 1)} aria-label="Next slide">→</button>
         </div>
       )}
     </div>
