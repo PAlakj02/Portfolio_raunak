@@ -2,6 +2,8 @@ import { useState, useRef, useEffect, Children } from "react";
 
 // Generic slide carousel with dots, swipe and keyboard support.
 // No arrow buttons: clicking the left or right edge of the slide moves back or forward.
+// Slides marked data-interactive (an embedded video) turn those click zones off so the player
+// stays usable; dots and swipe still work there.
 // perView: how many slides are visible at once on wide screens.
 export default function Carousel({ children, perView = 1, label = "carousel", dark = false, autoplay = 0 }) {
   const slides = Children.toArray(children);
@@ -59,7 +61,7 @@ export default function Carousel({ children, perView = 1, label = "carousel", da
             </div>
           ))}
         </div>
-        {max > 0 && (
+        {max > 0 && !slides[index]?.props?.["data-interactive"] && (
           <>
             <button type="button" className="carousel-side prev" onClick={() => go(index - 1)} aria-label="Previous slide" />
             <button type="button" className="carousel-side next" onClick={() => go(index + 1)} aria-label="Next slide" />

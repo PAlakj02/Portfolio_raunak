@@ -1,9 +1,8 @@
 import Placeholder from "../components/Placeholder.jsx";
 import Carousel from "../components/Carousel.jsx";
-import { useState } from "react";
-import VideoModal from "../components/VideoModal.jsx";
 import { KIIT_INSTAGRAM_POST } from "../pages.js";
 
+// The Instagram post plays right inside the KIIT JEE slot (Instagram's own embedded player).
 const KIIT_VIDEO = { src: `${KIIT_INSTAGRAM_POST}embed/`, link: KIIT_INSTAGRAM_POST, title: "Me teaching design at KIIT JEE" };
 
 const PROJECTS = [
@@ -13,6 +12,8 @@ const PROJECTS = [
     link: "https://kiitjee.in/activities/",
     linkLabel: "kiitjee.in/activities",
     video: KIIT_VIDEO,
+    // Instagram's player is portrait, so this carousel sizes itself to the player instead of 16:10.
+    tall: true,
     text: [
       "I taught graphic design workshops for KIIT JEE schools in Gurugram, India, introducing more than 100 students to Photoshop, Illustrator and core design principles like color theory, composition and the golden ratio.",
       "Building on those workshops, I designed a graphic design curriculum for three KIIT JEE schools in Haryana, the first formal Digital Arts program for KIIT JEE, reaching students from grades 6 to 9.",
@@ -67,7 +68,6 @@ const PROJECTS = [
 ];
 
 export default function Hci() {
-  const [video, setVideo] = useState(null);
   return (
     <>
       <section className="section hci-intro">
@@ -97,29 +97,28 @@ export default function Hci() {
                   </a>
                 )}
                 {p.video && (
-                  <button type="button" className={`btn ${i % 2 === 0 ? "light" : ""}`} onClick={() => setVideo(p.video)}>
-                    ▶ Watch me teach
-                  </button>
+                  <a className={`btn ${i % 2 === 0 ? "light" : ""}`} href={p.video.link} target="_blank" rel="noopener noreferrer">
+                    Watch on Instagram ↗
+                  </a>
                 )}
               </div>
             </div>
             <div className="hci-media">
               <Carousel perView={1} label={`${p.title} images`} dark={i % 2 === 0}>
                 {p.images.map((im, k) => im.video ? (
-                  <button key={k} type="button" className="img-slot video-slot" style={{ aspectRatio: "16 / 10" }} onClick={() => setVideo(im.video)}>
-                    <span className="play-btn" aria-hidden="true">▶</span>
-                    <span className="video-slot-label">{im.video.title}</span>
-                    <span className="video-slot-sub">Click to play</span>
-                  </button>
+                  <div key={k} className="ig-slot" data-interactive="true">
+                    <iframe src={im.video.src} title={im.video.title}
+                      allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
+                  </div>
                 ) : (
-                  <Placeholder key={k} src={im.src} alt={im.label} label={im.label} ratio="16 / 10" contain={im.contain} />
+                  <Placeholder key={k} src={im.src} alt={im.label} label={im.label}
+                    ratio={p.tall ? "auto" : "16 / 10"} className={p.tall ? "fill" : ""} contain={im.contain} />
                 ))}
               </Carousel>
             </div>
           </div>
         </section>
       ))}
-      {video && <VideoModal {...video} onClose={() => setVideo(null)} />}
     </>
   );
 }

@@ -384,19 +384,13 @@ ul { list-style: none; }
 /* ---------- contact box ---------- */
 .nav-btn { background: none; border: 0; }
 button.pc-card { text-align: left; color: inherit; font: inherit; cursor: pointer; }
-.contact-close { position: absolute; top: 10px; right: 12px; width: 40px; height: 40px; border: 0; background: transparent; font-size: 1.8rem; line-height: 1; color: var(--green); z-index: 2; transition: transform 0.2s; }
-.contact-close:hover { transform: rotate(90deg); }
 
 @media (max-width: 960px) { .about-photo { position: relative; top: auto; max-width: 320px; } }
 
-/* KIIT JEE video */
-.video-slot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border: 0; cursor: pointer; color: var(--cream); background: radial-gradient(circle at 50% 40%, #333, #000) !important; font: inherit; text-align: center; padding: 16px; }
-.play-btn { width: 76px; height: 76px; border-radius: 50%; background: var(--cream); color: var(--green); display: grid; place-items: center; font-size: 1.6rem; padding-left: 5px; transition: transform 0.3s; }
-.video-slot:hover .play-btn { transform: scale(1.1); }
-.video-slot-label { font-weight: 800; font-size: clamp(1rem, 1.6vw, 1.2rem); }
-.video-slot-sub { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.7; }
-.video-overlay { position: fixed; inset: 0; z-index: 1000; background: rgba(0, 0, 0, 0.82); display: grid; place-items: center; padding: 16px; animation: fadeUp 0.3s ease both; }
-.video-box { position: relative; width: min(420px, 100%); height: min(760px, calc(100svh - 90px)); margin-top: 40px; background: #fff; display: flex; flex-direction: column; }
-.video-box iframe { flex: 1; width: 100%; border: 0; }
-.video-box .contact-close { top: -46px; right: -6px; color: var(--cream); }
-.video-ext { display: block; text-align: center; padding: 10px; font-size: 0.8rem; font-weight: 700; color: var(--green); background: var(--cream); }
+/* KIIT JEE video: Instagram's portrait player, played in place.
+   Its height is the 3:4 video plus Instagram's header and footer (about 240px). */
+.ig-slot { container-type: inline-size; height: 100%; background: #111; display: flex; justify-content: center; align-items: center; padding: 16px; }
+.ig-slot iframe { --w: min(340px, calc(100cqi - 32px)); width: var(--w); height: calc(var(--w) * 4 / 3 + 240px); border: 0; background: #fff; display: block; }
+.img-slot.fill { height: 100%; min-height: 320px; }
+.carousel-slide:has(> .ig-slot, > .fill) { display: flex; flex-direction: column; }
+.carousel-slide > :is(.ig-slot, .fill) { flex: 1 0 auto; }
